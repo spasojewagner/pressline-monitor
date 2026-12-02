@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
@@ -51,6 +51,14 @@ const ParetoChart = lazy(() =>
 const WearChart = lazy(() =>
   import("./charts").then((m) => ({ default: m.WearChart })),
 );
+function ChartFrame({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={<div className="chart" aria-label="Loading chart" />}>
+      {children}
+    </Suspense>
+  );
+}
+
 type Page = "overview" | "lines" | "dies" | "orders" | "quality";
 const pages = [
   { id: "overview", title: "Plant overview", icon: Gauge },
@@ -496,7 +504,11 @@ function Overview({
             </span>
           </div>
           <ErrorBox error={trend.error} />
-          {trend.data && <TrendChart rows={trend.data.trend} />}
+          {trend.data && (
+            <ChartFrame>
+              <TrendChart rows={trend.data.trend} />
+            </ChartFrame>
+          )}
         </section>
         <section className="panel">
           <div className="panel-heading">
@@ -509,7 +521,11 @@ function Overview({
             <span className="unit">MINUTES</span>
           </div>
           <ErrorBox error={downtime.error} />
-          {downtime.data && <ParetoChart rows={downtime.data} />}
+          {downtime.data && (
+            <ChartFrame>
+              <ParetoChart rows={downtime.data} />
+            </ChartFrame>
+          )}
         </section>
       </div>
       <section className="attention-strip">
@@ -598,20 +614,30 @@ function LineDetail({ lines, initial }: { lines: Line[]; initial: string }) {
               <h2>OEE by shift</h2>
               <span className="muted small">A 06–14 · B 14–22 · C 22–06</span>
             </div>
-            <TrendChart rows={query.data.trend} />
+            <ChartFrame>
+              <TrendChart rows={query.data.trend} />
+            </ChartFrame>
           </section>
           <div className="two-column">
             <section className="panel">
               <div className="panel-heading">
                 <h2>Downtime Pareto</h2>
               </div>
-              {downtime.data && <ParetoChart rows={downtime.data} />}
+              {downtime.data && (
+                <ChartFrame>
+                  <ParetoChart rows={downtime.data} />
+                </ChartFrame>
+              )}
             </section>
             <section className="panel">
               <div className="panel-heading">
                 <h2>Scrap Pareto</h2>
               </div>
-              {scrap.data && <ParetoChart rows={scrap.data} unit="parts" />}
+              {scrap.data && (
+                <ChartFrame>
+                  <ParetoChart rows={scrap.data} unit="parts" />
+                </ChartFrame>
+              )}
             </section>
           </div>
           <section className="panel">
@@ -777,7 +803,11 @@ function Dies() {
           <span className="unit">MM/S</span>
         </div>
         <ErrorBox error={history.error} />
-        {history.data && <WearChart history={history.data} />}
+        {history.data && (
+          <ChartFrame>
+            <WearChart history={history.data} />
+          </ChartFrame>
+        )}
       </section>
     </>
   );

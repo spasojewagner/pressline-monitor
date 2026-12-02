@@ -26,10 +26,16 @@ try {
   }, access_token);
   const flow = await startFlow(page, {
     name: "Authenticated plant overview",
-    configContext: {
+    config: {
+      extends: "lighthouse:default",
       settings: {
         onlyCategories: ["performance"],
         formFactor: "desktop",
+        throttling: {
+          rttMs: 40,
+          throughputKbps: 10240,
+          cpuSlowdownMultiplier: 1,
+        },
         screenEmulation: {
           mobile: false,
           width: 1350,
@@ -40,7 +46,17 @@ try {
       },
     },
   });
+  const failures = [];
+  page.on("response", (response) => {
+    if (response.url().includes("/api/") && response.status() >= 400)
+      failures.push(response.url());
+  });
   await flow.navigate(url);
+  await page.waitForFunction(
+    () => document.querySelector("h1")?.textContent === "Plant overview",
+  );
+  if (failures.length)
+    throw new Error(`Overview API errors: ${failures.join(", ")}`);
   const result = await flow.createFlowResult();
   const score = result.steps[0].lhr.categories.performance.score;
   await fs.mkdir(path.resolve("../artifacts"), { recursive: true });

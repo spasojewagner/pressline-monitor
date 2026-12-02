@@ -73,7 +73,8 @@ def lines() -> list[dict[str, Any]]:
 def pareto_rows(kind: str, line: str | None, start: str, end: str) -> list[dict[str, Any]]:
     rows = read(
         "v_pareto",
-        "WHERE kind = :kind AND day >= :start AND day <= :end AND (:line IS NULL OR line = :line)",
+        "WHERE kind = :kind AND day >= :start AND day <= :end"
+        + (" AND line = :line" if line is not None else ""),
         kind=kind,
         start=start,
         end=end,

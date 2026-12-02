@@ -52,6 +52,21 @@ def test_two_day_integration(db):
     run_pipeline()
     assert read("v_oee", "ORDER BY line, day, shift") == before
     assert count(dies) == 6
+    # Golden two-day seed, including the deliberate telemetry faults.
+    expected = {
+        "L1": (4651, 57, 0.889006083682096),
+        "L2": (6392, 86, 0.8608621316592913),
+        "L3": (8219, 95, 0.8393433237019998),
+    }
+    import pytest
+
+    from src.api.queries import summarize
+
+    for line, (good, scrap, score) in expected.items():
+        summary = summarize([r for r in before if r["line"] == line])
+        assert summary["good"] == good
+        assert summary["scrap"] == scrap
+        assert summary["oee"] == pytest.approx(score)
 
 
 def test_late_events_repair_gold(db):

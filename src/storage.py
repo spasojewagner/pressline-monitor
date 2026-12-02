@@ -1,6 +1,6 @@
 """SQLAlchemy Core tables with real PostgreSQL medallion schemas.
 
-SQLite schema translation is a local/testing convenience only. Production and
+SQLite attached databases are a local/testing convenience only. Production and
 Compose use PostgreSQL; migrations own schema creation there.
 """
 
@@ -21,6 +21,7 @@ from sqlalchemy import (
     UniqueConstraint,
     create_engine,
     event,
+    inspect,
     text,
 )
 from sqlalchemy.engine import Engine
@@ -208,7 +209,13 @@ def initialize() -> None:
         ):
             target = qualified("app", view)
             source = qualified(schema, name)
-            temporary = "TEMP " if engine().dialect.name == "sqlite" else ""
-            conn.execute(
-                text(f"CREATE {temporary}VIEW IF NOT EXISTS {target} AS SELECT * FROM {source}")
+            if engine().dialect.name == "postgresql" and inspect(conn).has_table(
+                view, schema="app"
+            ):
+                continue
+            prefix = (
+                "CREATE TEMP VIEW IF NOT EXISTS"
+                if engine().dialect.name == "sqlite"
+                else "CREATE OR REPLACE VIEW"
             )
+            conn.execute(text(f"{prefix} {target} AS SELECT * FROM {source}"))

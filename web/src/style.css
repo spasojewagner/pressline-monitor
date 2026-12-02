@@ -109,7 +109,7 @@
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #687d76;
+    color: #53695e;
     font-weight: 550;
     background: #f8faf9;
   }
@@ -126,7 +126,7 @@
   }
 }
 .muted {
-  color: #6a7c76;
+  color: #52675e;
 }
 .small {
   font-size: 12px;
@@ -134,7 +134,7 @@
 .eyebrow {
   font-size: 11px;
   letter-spacing: 1.6px;
-  color: #71847c;
+  color: #596e62;
   font-weight: 650;
 }
 .shell {
@@ -309,7 +309,7 @@
 }
 .breadcrumb {
   font-size: 12px;
-  color: #8a9892;
+  color: #5a7065;
 }
 .breadcrumb span {
   padding: 0 11px;
@@ -477,7 +477,7 @@
   white-space: nowrap;
 }
 .metric-tag.neutral {
-  color: #6e8275;
+  color: #536b5a;
   background: #f4f7f4;
   border-color: #e4ebe4;
 }
@@ -575,7 +575,7 @@
 .badge.done,
 .badge.grounded {
   background: #edf5ef;
-  color: #3c7959;
+  color: #2d6448;
 }
 .badge.down,
 .badge.wear_alert {
@@ -585,7 +585,7 @@
 .badge.idle,
 .badge.open {
   background: #f6f3e7;
-  color: #95834c;
+  color: #776427;
 }
 .badge.approved,
 .badge.in_progress {
@@ -618,10 +618,10 @@
 .below-target {
   font-size: 9px;
   margin-left: auto;
-  color: #528162;
+  color: #3f6c4d;
 }
 .below-target {
-  color: #a2854c;
+  color: #806327;
 }
 .oee-track {
   height: 5px;
@@ -655,7 +655,7 @@
 }
 .apq span {
   font-size: 9px;
-  color: #7a8d7b;
+  color: #576d5b;
 }
 .apq strong {
   font-size: 12px;
@@ -707,7 +707,7 @@
 .unit {
   font-size: 9px;
   font-weight: 550;
-  color: #7c8e7d;
+  color: #596f59;
   letter-spacing: 1px;
 }
 .attention-strip {
@@ -773,7 +773,7 @@
   gap: 15px;
   padding: 18px 0 22px;
   font-size: 9px;
-  color: #8a9987;
+  color: #63715f;
 }
 .page-footer > span:first-child {
   letter-spacing: 0.4px;

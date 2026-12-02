@@ -1,0 +1,58 @@
+name: quality
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: pressline_test
+          POSTGRES_USER: pressline
+          POSTGRES_PASSWORD: pressline
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U pressline" --health-interval 3s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: '3.12', enable-cache: true}
+      - run: uv sync --extra dev --locked
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run mypy src
+      - run: uv run pytest
+      - run: uv run pytest tests/test_api.py tests/test_pipeline.py tests/test_assistant.py
+        env:
+          TEST_POSTGRES_URL: postgresql+psycopg://pressline:pressline@localhost:5432/pressline_test
+      - run: uv run python -m src.maintenance.evaluate
+      - run: uv run python -m src.maintenance.evaluate --seed 77
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+        working-directory: web
+      - run: npm run lint && npm test && npm run build
+        working-directory: web
+  compose-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: docker compose up -d --build --wait --wait-timeout 600
+      - run: npm ci && npx playwright install --with-deps chromium && npm run test:e2e
+        working-directory: web
+        env: {CI: 'true'}
+      - run: npm run test:performance
+        working-directory: web
+        env: {PREVIEW_URL: 'http://localhost:3000', API_URL: 'http://localhost:8000'}
+      - if: always()
+        run: docker compose logs --tail 100
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: browser-results, path: 'artifacts/'}
+      - if: always()
+        run: docker compose down -v
