@@ -3,6 +3,26 @@
 Local verification is recorded here, separately from CI status. Do not infer a
 successful public deployment from a passing local build.
 
+## Observed results — December 2, 2026
+
+| Check | Result |
+|---|---|
+| Python tests | 193 passed |
+| Vitest component tests | 17 passed |
+| Playwright desktop/mobile | 2 passed |
+| Ruff / formatting / strict mypy | Passed |
+| Frontend lint / TypeScript / production build | Passed |
+| npm audit | Zero reported vulnerabilities |
+| Lighthouse authenticated overview | 94/100 performance, desktop, 1350 × 940 |
+| Wear precision / recall, seeds 42 and 77 | 1.00 / 1.00 for each |
+| Docker Compose readiness | Passed; broker, Postgres, worker, API and web healthy |
+| Thirty-day seed | 230,576 received; 226,818 accepted; 3,758 rejected; 270 shift rows |
+
+Lighthouse used desktop emulation, 40 ms RTT, 10,240 Kbit/s throughput and a
+CPU slowdown multiplier of 1. This is a desktop result, not a mobile score.
+Screenshots are [desktop](screenshots/overview.png) and [mobile](screenshots/mobile.png).
+Additional MQTT replay advances the latest day and event counts after the seed.
+
 ## Backend
 
 * Python 3.12: Ruff lint/format and strict mypy on all `src` modules.

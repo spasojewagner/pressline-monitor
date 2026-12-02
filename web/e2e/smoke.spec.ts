@@ -11,6 +11,7 @@ test("production, tooling, quality and grounded assistant", async ({
     page.getByText("Transfer press 1600 t", { exact: true }),
   ).toBeVisible();
   await expect(page.getByText("PLANT OEE", { exact: true })).toBeVisible();
+  await expect(page.locator(".recharts-surface").first()).toBeVisible();
   await page.screenshot({ path: "../artifacts/overview.png", fullPage: true });
   await page.getByRole("button", { name: "Dies & tooling" }).click();
   await expect(
@@ -53,5 +54,6 @@ test("mobile overview has no horizontal overflow", async ({ page }) => {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBeTruthy();
+  await expect(page.locator(".recharts-surface").first()).toBeVisible();
   await page.screenshot({ path: "../artifacts/mobile.png", fullPage: true });
 });

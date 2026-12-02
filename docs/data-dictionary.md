@@ -39,7 +39,7 @@ scrap is positive. Defect is null when no scrap was produced.
 | gold.line_shift | line + shift-start day + shift | planned_s, run_s, ideal_s, good, scrap, APQ, oee, breakdowns, repair_s, mtbf_s, mttr_s |
 | gold.pareto | line + shift-start day + kind + reason | value seconds for downtime or parts for scrap |
 | gold.dies | die_id | part_no, line, stroke_limit, total_strokes, since_maintenance, remaining_pct, forecast_at, wear_alert, last_seen |
-| app.watermarks | job name | Last committed source ID; silver and gold independent |
+| app.watermarks | job name | Last committed source ID; silver and gold independent; demo_seed_complete marks the one-shot seed |
 | app.wear_alerts | die_id + episode unique | First persistent alert timestamp, physical counter, EWMA score |
 | app.work_orders | id / unique trigger_key | die_id, reason, status, created_at, updated_at, closed_counter |
 | app.audit_log | id | order_id, actor, from_status, to_status, timestamp |

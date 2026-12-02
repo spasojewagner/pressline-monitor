@@ -10,6 +10,9 @@ Do not describe this as a publicly deployed production system.
 
 ![Plant overview](docs/screenshots/overview.png)
 
+212 unique automated cases across Python, Vitest and Playwright. Authenticated
+overview Lighthouse performance: **94/100 desktop**. See [verification](docs/verification.md).
+
 ## Start locally
 
 Install Docker Desktop with the Linux engine, then run:
@@ -75,7 +78,9 @@ uv run pressline pipeline
 The first command preserves **all** received bytes in bronze; silver deduplicates
 replayed messages. `pressline demo` skips a completed seed. For live continuation,
 `simulate --days 1 --speed 600x --seed 43 --resume` restores counters and starts
-after the last processed stroke. Use historical start times for accelerated
+after the last processed stroke, capped at the available historical interval.
+The default standalone live replay starts its duration before the current time.
+Use an explicit start for reproducible timestamps. Use historical start times for accelerated
 replays: R04 rejects timestamps more than five minutes ahead of wall time.
 Never run two pipeline workers against the same database/lake.
 
