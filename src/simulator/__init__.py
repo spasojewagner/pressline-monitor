@@ -1,0 +1,1 @@
+"""Seeded plant telemetry."""

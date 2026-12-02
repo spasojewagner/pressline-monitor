@@ -1,0 +1,1 @@
+"""Packaged plant configuration."""

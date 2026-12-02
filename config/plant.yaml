@@ -1,0 +1,17 @@
+timezone: Europe/Belgrade
+sample_seconds: 60
+lines:
+  - {id: L1, name: Transfer press 1600 t, target_oee: 0.85, parts: [P100, P101]}
+  - {id: L2, name: Progressive press 800 t, target_oee: 0.85, parts: [P200, P201]}
+  - {id: L3, name: Servo press 400 t, target_oee: 0.85, parts: [P300, P301]}
+parts:
+  - {part_no: P100, name: Cross member front, ideal_cycle_s: 30, weight_kg: 2.4, material: HX340LAD, die_id: D100, stroke_limit: 4000, nominal_tonnage: 11000}
+  - {part_no: P101, name: Tunnel brace, ideal_cycle_s: 32, weight_kg: 1.8, material: HX340LAD, die_id: D101, stroke_limit: 4200, nominal_tonnage: 10500}
+  - {part_no: P200, name: Seat rail bracket, ideal_cycle_s: 20, weight_kg: 0.7, material: DC04, die_id: D200, stroke_limit: 6000, nominal_tonnage: 5500}
+  - {part_no: P201, name: Floor reinforcement, ideal_cycle_s: 24, weight_kg: 1.1, material: DP600, die_id: D201, stroke_limit: 5500, nominal_tonnage: 5800}
+  - {part_no: P300, name: Battery tray side wall, ideal_cycle_s: 15, weight_kg: 1.2, material: EN-AW-5754, die_id: D300, stroke_limit: 8000, nominal_tonnage: 2600}
+  - {part_no: P301, name: Wheelhouse support, ideal_cycle_s: 18, weight_kg: 0.9, material: EN-AW-5182, die_id: D301, stroke_limit: 7000, nominal_tonnage: 2800}
+shifts: [{name: A, start: 6}, {name: B, start: 14}, {name: C, start: 22}]
+breaks: [{start_minute: 120, duration_minutes: 20}, {start_minute: 360, duration_minutes: 10}]
+die_change_minutes: 10
+problem_rate: 0.025
